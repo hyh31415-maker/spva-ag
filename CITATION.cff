@@ -1,0 +1,9 @@
+cff-version: 1.2.0
+message: "If you use SPVA-Ag, cite the associated manuscript and the exact software release."
+title: "SPVA-Ag: support- and leakage-aware GeoAI for partially observed ocean CDOM spectra"
+version: 0.1.0
+type: software
+authors:
+  - name: "SPVA-Ag contributors"
+repository-code: "https://github.com/hyh31415-maker/spva-ag"
+license: MIT

@@ -1,0 +1,176 @@
+schema_version: 1
+registry_id: spva_ag_method_paper_main_model_full_fit_20260720_r1
+status: frozen_method_paper_full_fit_serving_candidate
+model_id: spva_ag_main_model
+architecture_id: auxiliary_residual_moe
+
+architecture:
+  model_kind: promoted_auxiliary_residual_moe
+  trainable_parameters: 1562428
+
+protocol:
+  filename: spva_ag_method_paper_retraining_protocol_r1.yaml
+  sha256: 0381cd7b6f7579d2faf9507287f4696a4cd1990bc7500459fae2e856be542468
+
+refit_authority:
+  run_id: spva_ag_method_paper_full_fit_20260720_r1
+  manifest_filename: refit_manifest.json
+  manifest_sha256: c4d7b26e21ac97e510f6d6dcd11bc8a73896895e0f7e45c93c5a0f2a6b65f358
+  verification_certificate_sha256: 87a68da5c3ca65b6a60cd1b160957c081e1e801f55b0a04dd701021d8e42e98f
+  training_code_commit: 12febcb8e6837ce3a87c006d08fdaa6811ce36f5
+  training_config_sha256: 5840c81e5724e5f5c01905ec2f19ca31aa72880ba7664fbfd621a33ec26a3c4a
+  preflight_certificate_sha256: be40e66cba1563a883edbc7056b74ee8cdd31e0f713551e0f8fa3a78333ad211
+  normalization_sha256: b3aef0ea73d5167484462f35caeed383d4fe8b7d4ae1875426691dd099c55ec2
+
+ensemble:
+  member_combination: median_log
+  members:
+    - seed: 0
+      fixed_epochs: 21
+      member_directory: spva_ag_main_model_full_fit/seed-0
+      completion_sha256: c02ddb7ed1d6ad277a273218e4e740bb5a5fb575efbeb51d7463bedfba1cff82
+      checkpoint_sha256: 412bfe80c3fab666dca2de64e5d7355965191cec9ec475dbfb02b2a49db84f87
+      normalization_sha256: b3aef0ea73d5167484462f35caeed383d4fe8b7d4ae1875426691dd099c55ec2
+    - seed: 19
+      fixed_epochs: 17
+      member_directory: spva_ag_main_model_full_fit/seed-19
+      completion_sha256: 468fcc16d4b134b19ae18fbfcfe6791657f4668cd08c181ab649a0fd31c3ab7f
+      checkpoint_sha256: 5cac35f495451ef4e9c4d33f884a2ca01fb44430b32e6274e7c1701867410b62
+      normalization_sha256: b3aef0ea73d5167484462f35caeed383d4fe8b7d4ae1875426691dd099c55ec2
+    - seed: 42
+      fixed_epochs: 26
+      member_directory: spva_ag_main_model_full_fit/seed-42
+      completion_sha256: 00f8914e6a428933cd2371fb6235238ed4236e28fe17f3db97a1dd8519d872b4
+      checkpoint_sha256: 6b9a7a65e49bff9441907c6687ba9fa0d5b7336826cc0fe835c0935e4dd98f06
+      normalization_sha256: b3aef0ea73d5167484462f35caeed383d4fe8b7d4ae1875426691dd099c55ec2
+
+inputs:
+  base_dynamic_features:
+    - season_sin
+    - season_cos
+    - season2_sin
+    - season2_cos
+    - season3_sin
+    - season3_cos
+    - woa_temperature_gapfilled
+    - woa_salinity_gapfilled
+    - woa_oxygen_gapfilled
+    - woa_aou_gapfilled
+    - depth_m
+    - log1p_depth
+    - woa_nitrate_gapfilled
+    - woa_phosphate_gapfilled
+    - woa_silicate_gapfilled
+    - gated_log_chlorophyll_surface
+    - gated_log_rrs_412_surface
+    - gated_log_rrs_443_surface
+    - gated_log_rrs_488_surface
+    - gated_log_rrs_531_surface
+    - gated_log_rrs_547_surface
+    - gated_log_rrs_555_surface
+    - gated_log_rrs_667_surface
+    - gated_log_rrs_412_443
+    - gated_log_rrs_443_488
+    - gated_log_rrs_488_555
+    - gated_log_rrs_412_555
+    - gated_log_rrs_443_555
+    - gated_log_rrs_667_555
+    - gated_rrs_slope_412_488
+    - gated_rrs_slope_488_555
+    - gated_rrs_slope_555_667
+    - gated_blue_rrs_mean
+    - gated_green_rrs_mean
+    - gated_red_rrs_667
+    - gated_optical_blue_green_index
+    - gated_optical_red_green_index
+    - gated_log_kd490_surface
+    - gated_log1p_par_surface
+    - gated_kd490_surface
+    - gated_par_surface
+  derived_predictor_features:
+    - derived_decimal_year_tanh20
+    - derived_datetime_missing
+    - derived_depth_missing
+    - derived_hydrography_missing
+    - derived_biogeochemistry_missing
+    - derived_satellite_missing
+    - derived_dynamic_missing_fraction
+  dynamic_features:
+    - season_sin
+    - season_cos
+    - season2_sin
+    - season2_cos
+    - season3_sin
+    - season3_cos
+    - woa_temperature_gapfilled
+    - woa_salinity_gapfilled
+    - woa_oxygen_gapfilled
+    - woa_aou_gapfilled
+    - depth_m
+    - log1p_depth
+    - woa_nitrate_gapfilled
+    - woa_phosphate_gapfilled
+    - woa_silicate_gapfilled
+    - gated_log_chlorophyll_surface
+    - gated_log_rrs_412_surface
+    - gated_log_rrs_443_surface
+    - gated_log_rrs_488_surface
+    - gated_log_rrs_531_surface
+    - gated_log_rrs_547_surface
+    - gated_log_rrs_555_surface
+    - gated_log_rrs_667_surface
+    - gated_log_rrs_412_443
+    - gated_log_rrs_443_488
+    - gated_log_rrs_488_555
+    - gated_log_rrs_412_555
+    - gated_log_rrs_443_555
+    - gated_log_rrs_667_555
+    - gated_rrs_slope_412_488
+    - gated_rrs_slope_488_555
+    - gated_rrs_slope_555_667
+    - gated_blue_rrs_mean
+    - gated_green_rrs_mean
+    - gated_red_rrs_667
+    - gated_optical_blue_green_index
+    - gated_optical_red_green_index
+    - gated_log_kd490_surface
+    - gated_log1p_par_surface
+    - gated_kd490_surface
+    - gated_par_surface
+    - derived_decimal_year_tanh20
+    - derived_datetime_missing
+    - derived_depth_missing
+    - derived_hydrography_missing
+    - derived_biogeochemistry_missing
+    - derived_satellite_missing
+    - derived_dynamic_missing_fraction
+  static_features:
+    - log1p_bottom_depth
+    - bottom_depth_smooth_5deg
+    - bottom_depth_smooth_10deg
+    - log1p_distance_to_coast_clipped
+    - coastalness_25km
+    - coastalness_100km
+    - coastalness_300km
+    - shelfness_continuous
+  dynamic_feature_count: 48
+  static_feature_count: 8
+  ordered_input_count: 56
+
+outputs:
+  wavelength_count: 226
+  wavelength_start_nm: 275
+  wavelength_end_nm: 500
+  wavelength_step_nm: 1
+  prediction_scale: natural_log_ag_m_inverse
+  prediction_log_clip: [-20.0, 9.0]
+
+safety:
+  target_values_read: false
+  formal_test_values_read: false
+  training_allowed: false
+  model_selection_allowed: false
+  e16_allowed: false
+  e23_allowed: false
+  internet_allowed: false
+  private_absolute_paths_persisted: false

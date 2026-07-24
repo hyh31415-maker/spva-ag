@@ -1,0 +1,59 @@
+schema_version: 1
+benchmark_id: spva_ag_synthetic_contract_benchmark_public_r1
+status: frozen_synthetic_mechanism_benchmark
+analysis_lock_sha256: not_applicable_public_reproduction
+
+replicates:
+  count: 30
+  base_seed: 20260724
+
+evidence_dependence:
+  components: 800
+  rows_per_component: 4
+  predictor_count: 8
+  output_channels: 24
+  test_fraction: 0.30
+  predictor_jitter_sd: 0.004
+  observation_noise_sd: 0.025
+  component_random_effect_sd: 0.85
+  learner: one_nearest_neighbour
+  metrics: [rmse, r2]
+  comparisons:
+    - naive_row_random
+    - component_safe
+
+target_support:
+  spectra: 1200
+  output_channels: 64
+  native_channel_indices: [0, 12, 25, 38, 51, 63]
+  hidden_feature_amplitude_sd: 0.45
+  hidden_feature_width_fraction: 0.055
+  prediction_smooth_error_sd: 0.025
+  prediction_noise_sd: 0.008
+  metric_domain: centered_log_spectrum
+  metrics: [rmse, r2]
+  comparisons:
+    - native_only
+    - interpolated_cells_as_truth
+    - synthetic_dense_oracle
+
+interpretation:
+  allowed:
+    - controlled_failure_mechanism
+    - direction_and_variability_under_the_declared_simulation
+  prohibited:
+    - magnitude_of_bias_in_the_real_cdom_archive
+    - evidence_for_model_selection
+    - replacement_for_external_validation
+
+execution:
+  real_data_allowed: false
+  real_checkpoints_allowed: false
+  formal_test_allowed: false
+  training_of_real_model_allowed: false
+  e16_allowed: false
+  e23_allowed: false
+  internet_allowed: false
+  no_overwrite: true
+  png_dpi: 600
+  pdf_vector_text: true

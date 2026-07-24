@@ -1,0 +1,52 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "spva-ag"
+version = "0.1.0"
+description = "Support- and leakage-aware GeoAI for partially observed ocean CDOM spectra"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [
+  { name = "SPVA-Ag contributors" }
+]
+dependencies = [
+  "matplotlib>=3.8",
+  "numpy>=1.26",
+  "pandas>=2.1",
+  "PyYAML>=6",
+  "scikit-learn>=1.4",
+  "scipy>=1.11",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8",
+  "ruff>=0.5",
+]
+model = [
+  "torch>=2.2",
+]
+io = [
+  "netCDF4>=1.7",
+  "openpyxl>=3.1",
+  "pyarrow>=16",
+  "xarray>=2024.1",
+]
+figures = [
+  "cartopy>=0.24",
+  "cmocean>=3",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src", "."]
+
+[tool.ruff]
+line-length = 88
+target-version = "py310"
